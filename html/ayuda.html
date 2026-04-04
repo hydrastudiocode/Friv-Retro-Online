@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda - Games 97</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #008080;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .container {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .window {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #c0c0c0;
+            border: 2px solid;
+            border-color: #dfdfdf #808080 #808080 #dfdfdf;
+            margin: 0;
+            box-shadow: none;
+            min-height: 100%;
+        }
+
+        .title-bar {
+            background: linear-gradient(to right, #000080, #1084d0);
+            color: white;
+            padding: 3px 6px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #dfdfdf;
+            height: 30px;
+            flex-shrink: 0;
+        }
+
+        .title-content {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .title-text {
+            font-size: 13px;
+        }
+
+        .title-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .title-btn {
+            width: 20px;
+            height: 18px;
+            margin-left: 4px;
+            font-size: 12px;
+            text-align: center;
+            line-height: 18px;
+            background-color: #c0c0c0;
+            border: 1px solid;
+            border-color: #dfdfdf #808080 #808080 #dfdfdf;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+        }
+
+        .title-btn:hover {
+            background-color: #d4d0c8;
+        }
+
+        .menu-bar {
+            background-color: #c0c0c0;
+            padding: 2px 4px;
+            border-bottom: 1px solid #808080;
+            display: flex;
+            font-size: 12px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .menu-item {
+            margin-right: 15px;
+            padding: 2px 8px;
+        }
+
+        .menu-item:hover {
+            background-color: #000080;
+            color: white;
+            cursor: pointer;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+            background-color: #c0c0c0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .welcome {
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #c0c0c0;
+            border: 2px solid;
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+            flex-shrink: 0;
+        }
+
+        .comunicado {
+            background-color: #c0c0c0;
+            border: 2px solid;
+            border-color: #dfdfdf #808080 #808080 #dfdfdf;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .comunicado h3 {
+            color: #000080;
+            margin-bottom: 15px;
+            font-size: 23px;
+            border-bottom: 1px solid #808080;
+            text-align: center;
+            padding-bottom: 5px;
+        }
+
+        .comunicado p {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            line-height: 1.5;
+        }
+
+        .btn {
+            background-color: #c0c0c0;
+            color: black;
+            border: 2px solid;
+            border-color: #dfdfdf #808080 #808080 #dfdfdf;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px auto;
+            display: block;
+            width: 120px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #d4d0c8;
+        }
+
+        .btn:active {
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 11px;
+            color: #404040;
+            padding: 10px;
+            border-top: 1px solid #808080;
+            flex-shrink: 0;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .main-logo {
+            font-size: 42px;
+            font-weight: bold;
+            color: #000080;
+            text-shadow: 2px 2px 0px #c0c0c0;
+        }
+
+        .logo-image {
+            width: 60px;
+            height: auto;
+            margin-left: 10px;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="window">
+            <div class="title-bar">
+                <div class="title-content">
+                    <div class="title-text">Ayuda - Games 97 Juegos Retro</div>
+                </div>
+                <div class="title-buttons">
+                    <div class="title-btn"></div>
+                    <div class="title-btn"></div>
+                    <div class="title-btn"></div>
+                </div>
+            </div>
+
+            <div class="menu-bar">
+                <div class="menu-item">Archivo</div>
+                <div class="menu-item">Ver</div>
+                <div class="menu-item">Opciones</div>
+                <div class="menu-item" onclick="window.location.href='index.html'">Juegos</div>
+            </div>
+
+            <div class="content">
+                <div class="logo-container">
+                    <div class="logo-wrapper">
+                        <div class="main-logo">AYUDA</div>
+                        <img class="logo-image" src="assets/logoWin.png" alt="Logo Windows">
+                    </div>
+                </div>
+
+                <div class="welcome">
+                    <p>Bienvenido a la seccion de ayuda de <strong>Games 97</strong> Aqui encontraras informacion importante sobre nuestros juegos</p>
+                </div>
+
+                <div class="comunicado">
+                    <h3>COMUNICADO</h3>
+                    <p>Games 97 es un recopilador de juegos retros y algunos en sus versiones actuales, se modificaron algunos para subirlos a este servidor pero las modificaciones son sencillas como lenguaje, fuentes, etc</p>
+                    <p>Otros son Links recopilados de servidores de juegos y no se los puedo incluir en la grilla por la dificultad para descargarlos del server en el que estan alojados, asi que algunos son links externos a la pagina Games 97</p>
+                    <p>Dicho eso el usuario entra bajo su propio riesgo a dichos juegos tanto internos como externos y Games 97 no responde por el contenido que tengan dichos links, ya que de cierta manera se infringen los derechos de autor de la mayoria de juegos, pero va a estar en revision constante por parte del admin, gracias por visitarnos!</p>
+                </div>
+
+                <a href="index.html" class="btn">Volver</a>
+               
+                <div class="footer">
+                    <p>Games 97 © 2025 - Todos los derechos no estan reservados ya que ningun juego es mio</p>
+                    <p>Hecho con el estilo de Windows 97</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tetris Clásico - Estilo CRT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #008080;
+            font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #000000;
+            padding: 10px;
+            padding-bottom: 20px;
+        }
+
+        .game-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            padding: 4px;
+            background-color: #c0c0c0;
+            border: 2px solid;
+            border-color: #dfdfdf #808080 #808080 #dfdfdf;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .screen {
+            background-color: #c0c0c0;
+            padding: 8px;
+            border: 2px solid;
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+            margin-bottom: 12px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 4px 8px;
+            background-color: #000080;
+            color: white;
+            border: 2px solid;
+            border-color: #dfdfdf #808080 #808080 #dfdfdf;
+        }
+
+        .game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-play-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(10, min(5.5vw, 20px));
+            grid-template-rows: repeat(20, min(5.5vw, 20px));
+            gap: 1px;
+            height: fit-content;
+            background-color: #c0c0c0;
+            padding: 2px;
+            border: 2px solid;
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+            margin-bottom: 5px;
+        }
+
+        .cell {
+            background-color: #ececec;
+        }
+
+        .filled {
+            /* El color se define por las clases de tipo de pieza */
+        }
+
+        /* Estilos para los diferentes tipos de piezas */
+        .piece-i {
+            background-color: #00ff00;
+            border: 1px solid #00ff00;
+        }
+
+        .piece-j {
+            background-color: #0000ff;
+            border: 1px solid #0000ff;
+        }
+
+        .piece-l {
+            background-color: #ff4400;
+            border: 1px solid #ff4400;
+        }
+
+        .piece-o {
+            background-color: #fac705;
+            border: 1px solid #fac705;
+        }
+
+        .piece-s {
+            background-color: #00dd00;
+            border: 1px solid #00dd00;
+        }
+
+        .piece-t {
+            background-color: #3d87cf;
+            border: 1px solid #3d87cf;
+        }
+
+        .piece-z {
+            background-color: #ff0000;
+            border: 1px solid #ff0000;
+        }
+
+        .side-panel {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            width: 100%;
+            margin-bottom: 1px;
+        }
+
+        .next-piece {
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .next-grid {
+            display: grid;
+            grid-template-columns: repeat(4, min(4.5vw, 16px));
+            grid-template-rows: repeat(4, min(4.5vw, 16px));
+            gap: 1px;
+            background-color: #c0c0c0;
+            padding: 2px;
+            border: 2px solid;
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+            margin-top: 4px;
+        }
+
+        .info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-box {
+            background-color: #c0c0c0;
+            border: 2px solid;
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+            padding: 8px;
+            min-width: 90px;
+        }
+
+        .info-title {
+            text-align: center;
+            margin-bottom: 4px;
+            font-size: 12px;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .info-value {
+            text-align: center;
+            font-size: 16px;
+            color: #000000;
+            font-weight: bold;
+            background-color: white;
+            border: 2px solid;
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+            padding: 2px 4px;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+
+        .btn {
+            background-color: #c0c0c0;
+            color: #000000;
+            border: 2px solid;
+            border-color: #dfdfdf #808080 #808080 #dfdfdf;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Arial, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .btn:hover {
+            background-color: #d4d0c8;
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+        }
+
+        .btn:active {
+            background-color: #c0c0c0;
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+        }
+
+        .game-over {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(192, 192, 192, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            display: none;
+            border: 2px solid;
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+        }
+
+        .game-over-text {
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: #000000;
+            background-color: #c0c0c0;
+            padding: 10px;
+            border: 2px solid;
+            border-color: #dfdfdf #808080 #808080 #dfdfdf;
+        }
+
+        .instructions {
+            margin-top: 15px;
+            font-size: 11px;
+            text-align: center;
+            color: #000000;
+            background-color: #c0c0c0;
+            padding: 6px;
+            border: 2px solid;
+            border-color: #dfdfdf #808080 #808080 #dfdfdf;
+            display: none;
+        }
+
+        #final-score {
+            font-weight: bold;
+            background-color: white;
+            padding: 2px 6px;
+            border: 2px solid;
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+        }
+
+        #restart-btn {
+            margin-top: 10px;
+        }
+
+        /* Nuevos estilos para botones de control táctil */
+        .touch-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 8px;
+            margin-top: 1px;
+            width: 100%;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .control-btn {
+            width: 100%;
+            aspect-ratio: 1;
+            background-color: #c0c0c0;
+            border: 2px solid;
+            border-color: #dfdfdf #808080 #808080 #dfdfdf;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .control-btn:hover {
+            color: #ffffff;
+            background-color: #000080;
+        }
+
+        .control-btn:active {
+            border-color: #808080 #dfdfdf #dfdfdf #808080;
+        }
+
+        .rotate-btn {
+            font-size: 20px;
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .left-btn {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .right-btn {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .down-btn {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        /* Media queries para ajustes adicionales */
+        @media (min-width: 500px) {
+            .game-area {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: center;
+            }
+            
+            .main-play-area {
+                width: auto;
+                margin-right: 15px;
+            }
+            
+            .side-panel {
+                flex-direction: column;
+                width: auto;
+                margin-left: 0;
+            }
+            
+            .info-panel {
+                flex-direction: row;
+                justify-content: space-between;
+                margin-bottom: 15px;
+            }
+            
+            .grid {
+                grid-template-columns: repeat(10, 20px);
+                grid-template-rows: repeat(20, 20px);
+            }
+            
+            .next-grid {
+                grid-template-columns: repeat(4, 16px);
+                grid-template-rows: repeat(4, 16px);
+            }
+        }
+
+        @media (max-height: 700px) {
+            .grid {
+                grid-template-columns: repeat(10, 4.2vh);
+                grid-template-rows: repeat(20, 4.2vh);
+            }
+            
+            .next-grid {
+                grid-template-columns: repeat(4, 3.5vh);
+                grid-template-rows: repeat(4, 3.5vh);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="screen">
+            <div class="header">
+                <div class="letras">TETRIS</div>
+                <div class="letras">NIVEL: <span class="letras" id="level">1</span></div>
+            </div>
+            
+            <div class="game-area">
+                <div class="main-play-area">
+                    <div class="grid" id="grid"></div>
+                    
+                    <div class="controls">
+                        <button class="btn" id="start-btn">INICIAR</button>
+                        <button class="btn" id="pause-btn">PAUSA</button>
+                    </div>
+                </div>
+                
+                <div class="side-panel">
+                    <div class="next-piece">
+                        <div class="letras">SIGUIENTE:</div>
+                        <div class="next-grid" id="next-grid"></div>
+                    </div>
+                    
+                    <div class="info-panel">
+                        <div class="info-box">
+                            <div class="info-title">PUNTOS</div>
+                            <div class="info-value" id="score">0</div>
+                        </div>
+                        
+                        <div class="info-box">
+                            <div class="info-title">LINEA</div>
+                            <div class="info-value" id="lines">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Botones de control táctil -->
+        <div class="touch-controls">
+            <div class="control-btn rotate-btn" id="rotate-btn">↻</div>
+            <div class="control-btn left-btn" id="left-btn">←</div>
+            <div class="control-btn down-btn" id="down-btn">↓</div>
+            <div class="control-btn right-btn" id="right-btn">→</div>
+        </div>
+        
+        <div class="game-over" id="game-over">
+            <div class="game-over-text">PERDISTE</div>
+            <div>PUNTOS: <span id="final-score">0</span></div>
+            <button class="btn" id="restart-btn">REINICIAR</button>
+        </div>
+        
+        <div class="instructions">
+            CONTROLES: ← → MOVER, ↑ ROTAR, ↓ DROPEAR, P PAUSA
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Configuración del juego
+            const GRID_WIDTH = 10;
+            const GRID_HEIGHT = 20;
+            const EMPTY = 0;
+            
+            // Piezas de Tetris con sus rotaciones
+            const PIECES = [
+                { // I
+                    shape: [
+                        [0, 0, 0, 0],
+                        [1, 1, 1, 1],
+                        [0, 0, 0, 0],
+                        [0, 0, 0, 0]
+                    ],
+                    type: 'piece-i'
+                },
+                { // J
+                    shape: [
+                        [1, 0, 0],
+                        [1, 1, 1],
+                        [0, 0, 0]
+                    ],
+                    type: 'piece-j'
+                },
+                { // L
+                    shape: [
+                        [0, 0, 1],
+                        [1, 1, 1],
+                        [0, 0, 0]
+                    ],
+                    type: 'piece-l'
+                },
+                { // O
+                    shape: [
+                        [1, 1],
+                        [1, 1]
+                    ],
+                    type: 'piece-o'
+                },
+                { // S
+                    shape: [
+                        [0, 1, 1],
+                        [1, 1, 0],
+                        [0, 0, 0]
+                    ],
+                    type: 'piece-s'
+                },
+                { // T
+                    shape: [
+                        [0, 1, 0],
+                        [1, 1, 1],
+                        [0, 0, 0]
+                    ],
+                    type: 'piece-t'
+                },
+                { // Z
+                    shape: [
+                        [1, 1, 0],
+                        [0, 1, 1],
+                        [0, 0, 0]
+                    ],
+                    type: 'piece-z'
+                }
+            ];
+            
+            // Variables del juego
+            let grid = [];
+            let currentPiece = null;
+            let currentPosition = null;
+            let currentRotation = 0;
+            let nextPiece = null;
+            let score = 0;
+            let lines = 0;
+            let level = 1;
+            let gameInterval = null;
+            let isPaused = false;
+            let isGameOver = false;
+            
+            // Elementos del DOM
+            const gridElement = document.getElementById('grid');
+            const nextGridElement = document.getElementById('next-grid');
+            const scoreElement = document.getElementById('score');
+            const linesElement = document.getElementById('lines');
+            const levelElement = document.getElementById('level');
+            const startBtn = document.getElementById('start-btn');
+            const pauseBtn = document.getElementById('pause-btn');
+            const gameOverElement = document.getElementById('game-over');
+            const finalScoreElement = document.getElementById('final-score');
+            const restartBtn = document.getElementById('restart-btn');
+            
+            // Botones de control táctil
+            const leftBtn = document.getElementById('left-btn');
+            const rightBtn = document.getElementById('right-btn');
+            const downBtn = document.getElementById('down-btn');
+            const rotateBtn = document.getElementById('rotate-btn');
+            
+            // Inicializar la cuadrícula
+            function initializeGrid() {
+                grid = Array.from({ length: GRID_HEIGHT }, () => 
+                    Array.from({ length: GRID_WIDTH }, () => EMPTY)
+                );
+                
+                // Crear elementos del DOM para la cuadrícula
+                gridElement.innerHTML = '';
+                for (let y = 0; y < GRID_HEIGHT; y++) {
+                    for (let x = 0; x < GRID_WIDTH; x++) {
+                        const cell = document.createElement('div');
+                        cell.className = 'cell';
+                        cell.id = `cell-${x}-${y}`;
+                        gridElement.appendChild(cell);
+                    }
+                }
+                
+                // Crear elementos para la cuadrícula de siguiente pieza
+                nextGridElement.innerHTML = '';
+                for (let y = 0; y < 4; y++) {
+                    for (let x = 0; x < 4; x++) {
+                        const cell = document.createElement('div');
+                        cell.className = 'cell';
+                        cell.id = `next-cell-${x}-${y}`;
+                        nextGridElement.appendChild(cell);
+                    }
+                }
+            }
+            
+            // Obtener una pieza aleatoria
+            function getRandomPiece() {
+                const piece = JSON.parse(JSON.stringify(PIECES[Math.floor(Math.random() * PIECES.length)]));
+                return piece;
+            }
+            
+            // Rotar una pieza
+            function rotatePiece(piece, rotation) {
+                const newPiece = JSON.parse(JSON.stringify(piece));
+                const shape = newPiece.shape;
+                const n = shape.length;
+                
+                // Aplicar rotación (0°, 90°, 180°, 270°)
+                for (let r = 0; r < rotation % 4; r++) {
+                    // Transponer la matriz
+                    for (let i = 0; i < n; i++) {
+                        for (let j = i; j < n; j++) {
+                            [shape[i][j], shape[j][i]] = [shape[j][i], shape[i][j]];
+                        }
+                    }
+                    
+                    // Invertir cada fila
+                    for (let i = 0; i < n; i++) {
+                        shape[i].reverse();
+                    }
+                }
+                
+                return newPiece;
+            }
+            
+            // Colocar una nueva pieza
+            function spawnPiece() {
+                currentPiece = nextPiece || getRandomPiece();
+                nextPiece = getRandomPiece();
+                currentRotation = 0;
+                
+                // Posición inicial (centrada en la parte superior)
+                currentPosition = {
+                    x: Math.floor(GRID_WIDTH / 2) - Math.floor(currentPiece.shape[0].length / 2),
+                    y: 0
+                };
+                
+                // Mostrar la siguiente pieza
+                displayNextPiece();
+                
+                // Comprobar si la pieza puede colocarse
+                if (checkCollision()) {
+                    gameOver();
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            // Mostrar la siguiente pieza
+            function displayNextPiece() {
+                // Limpiar la cuadrícula de siguiente pieza
+                for (let y = 0; y < 4; y++) {
+                    for (let x = 0; x < 4; x++) {
+                        const cell = document.getElementById(`next-cell-${x}-${y}`);
+                        cell.classList.remove('filled');
+                        // Eliminar todas las clases de tipo de pieza
+                        for (const pieceType of ['piece-i', 'piece-j', 'piece-l', 'piece-o', 'piece-s', 'piece-t', 'piece-z']) {
+                            cell.classList.remove(pieceType);
+                        }
+                    }
+                }
+                
+                // Mostrar la siguiente pieza
+                const piece = nextPiece;
+                const n = piece.shape.length;
+                const offsetX = Math.floor((4 - n) / 2);
+                const offsetY = Math.floor((4 - n) / 2);
+                
+                for (let y = 0; y < n; y++) {
+                    for (let x = 0; x < n; x++) {
+                        if (piece.shape[y][x]) {
+                            const cell = document.getElementById(`next-cell-${x + offsetX}-${y + offsetY}`);
+                            cell.classList.add('filled', piece.type);
+                        }
+                    }
+                }
+            }
+            
+            // Comprobar colisiones
+            function checkCollision() {
+                const piece = rotatePiece(currentPiece, currentRotation);
+                const shape = piece.shape;
+                const n = shape.length;
+                
+                for (let y = 0; y < n; y++) {
+                    for (let x = 0; x < n; x++) {
+                        if (shape[y][x]) {
+                            const newX = currentPosition.x + x;
+                            const newY = currentPosition.y + y;
+                            
+                            // Comprobar límites y colisiones
+                            if (
+                                newX < 0 || 
+                                newX >= GRID_WIDTH || 
+                                newY >= GRID_HEIGHT ||
+                                (newY >= 0 && grid[newY][newX] !== EMPTY)
+                            ) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                
+                return false;
+            }
+            
+            // Fusionar la pieza actual con la cuadrícula
+            function mergePiece() {
+                const piece = rotatePiece(currentPiece, currentRotation);
+                const shape = piece.shape;
+                const n = shape.length;
+                
+                for (let y = 0; y < n; y++) {
+                    for (let x = 0; x < n; x++) {
+                        if (shape[y][x]) {
+                            const gridX = currentPosition.x + x;
+                            const gridY = currentPosition.y + y;
+                            
+                            if (gridY >= 0) {
+                                grid[gridY][gridX] = currentPiece.type;
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // Dibujar la pieza actual
+            function drawPiece() {
+                // Limpiar la pieza anterior
+                clearPiece();
+                
+                // Dibujar la nueva pieza
+                const piece = rotatePiece(currentPiece, currentRotation);
+                const shape = piece.shape;
+                const n = shape.length;
+                
+                for (let y = 0; y < n; y++) {
+                    for (let x = 0; x < n; x++) {
+                        if (shape[y][x]) {
+                            const gridX = currentPosition.x + x;
+                            const gridY = currentPosition.y + y;
+                            
+                            if (gridY >= 0) {
+                                const cell = document.getElementById(`cell-${gridX}-${gridY}`);
+                                cell.classList.add('filled', currentPiece.type);
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // Limpiar la pieza actual
+            function clearPiece() {
+                for (let y = 0; y < GRID_HEIGHT; y++) {
+                    for (let x = 0; x < GRID_WIDTH; x++) {
+                        const cell = document.getElementById(`cell-${x}-${y}`);
+                        if (!grid[y][x]) {
+                            cell.classList.remove('filled');
+                            // Eliminar todas las clases de tipo de pieza
+                            for (const pieceType of ['piece-i', 'piece-j', 'piece-l', 'piece-o', 'piece-s', 'piece-t', 'piece-z']) {
+                                cell.classList.remove(pieceType);
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // Dibujar la cuadrícula
+            function drawGrid() {
+                for (let y = 0; y < GRID_HEIGHT; y++) {
+                    for (let x = 0; x < GRID_WIDTH; x++) {
+                        const cell = document.getElementById(`cell-${x}-${y}`);
+                        if (grid[y][x]) {
+                            cell.classList.add('filled', grid[y][x]);
+                        } else {
+                            cell.classList.remove('filled');
+                            // Eliminar todas las clases de tipo de pieza
+                            for (const pieceType of ['piece-i', 'piece-j', 'piece-l', 'piece-o', 'piece-s', 'piece-t', 'piece-z']) {
+                                cell.classList.remove(pieceType);
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // Mover la pieza hacia abajo
+            function moveDown() {
+                if (isPaused || isGameOver) return;
+                
+                currentPosition.y++;
+                
+                if (checkCollision()) {
+                    currentPosition.y--;
+                    mergePiece();
+                    checkLines();
+                    if (!spawnPiece()) {
+                        return;
+                    }
+                }
+                
+                drawPiece();
+            }
+            
+            // Mover la pieza lateralmente
+            function moveLeft() {
+                if (isPaused || isGameOver) return;
+                
+                currentPosition.x--;
+                
+                if (checkCollision()) {
+                    currentPosition.x++;
+                }
+                
+                drawPiece();
+            }
+            
+            function moveRight() {
+                if (isPaused || isGameOver) return;
+                
+                currentPosition.x++;
+                
+                if (checkCollision()) {
+                    currentPosition.x--;
+                }
+                
+                drawPiece();
+            }
+            
+            // Rotar la pieza
+            function rotate() {
+                if (isPaused || isGameOver) return;
+                
+                const oldRotation = currentRotation;
+                currentRotation = (currentRotation + 1) % 4;
+                
+                if (checkCollision()) {
+                    currentRotation = oldRotation;
+                }
+                
+                drawPiece();
+            }
+            
+            // Dejar caer la pieza
+            function hardDrop() {
+                if (isPaused || isGameOver) return;
+                
+                while (!checkCollision()) {
+                    currentPosition.y++;
+                }
+                
+                currentPosition.y--;
+                mergePiece();
+                checkLines();
+                spawnPiece();
+                drawPiece();
+            }
+            
+            // Comprobar líneas completas
+            function checkLines() {
+                let linesCleared = 0;
+                
+                for (let y = GRID_HEIGHT - 1; y >= 0; y--) {
+                    if (grid[y].every(cell => cell !== EMPTY)) {
+                        // Eliminar la línea
+                        grid.splice(y, 1);
+                        // Añadir una nueva línea vacía en la parte superior
+                        grid.unshift(Array(GRID_WIDTH).fill(EMPTY));
+                        linesCleared++;
+                        // Volver a comprobar la misma posición
+                        y++;
+                    }
+                }
+                
+                if (linesCleared > 0) {
+                    // Actualizar puntuación
+                    lines += linesCleared;
+                    score += [0, 40, 100, 300, 1200][linesCleared] * level;
+                    level = Math.floor(lines / 10) + 1;
+                    
+                    // Actualizar la interfaz
+                    scoreElement.textContent = score;
+                    linesElement.textContent = lines;
+                    levelElement.textContent = level;
+                    
+                    // Ajustar la velocidad
+                    clearInterval(gameInterval);
+                    gameInterval = setInterval(moveDown, Math.max(100, 1000 - (level - 1) * 100));
+                }
+            }
+            
+            // Iniciar el juego
+            function startGame() {
+                if (gameInterval) {
+                    clearInterval(gameInterval);
+                }
+                
+                initializeGrid();
+                score = 0;
+                lines = 0;
+                level = 1;
+                isPaused = false;
+                isGameOver = false;
+                
+                scoreElement.textContent = score;
+                linesElement.textContent = lines;
+                levelElement.textContent = level;
+                
+                gameOverElement.style.display = 'none';
+                
+                nextPiece = getRandomPiece();
+                spawnPiece();
+                drawPiece();
+                
+                gameInterval = setInterval(moveDown, 1000);
+            }
+            
+            // Pausar el juego
+            function togglePause() {
+                if (isGameOver) return;
+                
+                isPaused = !isPaused;
+                
+                if (isPaused) {
+                    clearInterval(gameInterval);
+                    pauseBtn.textContent = 'REANUDAR';
+                } else {
+                    gameInterval = setInterval(moveDown, Math.max(100, 1000 - (level - 1) * 100));
+                    pauseBtn.textContent = 'PAUSA';
+                }
+            }
+            
+            // Game over
+            function gameOver() {
+                isGameOver = true;
+                clearInterval(gameInterval);
+                
+                finalScoreElement.textContent = score;
+                gameOverElement.style.display = 'flex';
+            }
+            
+            // Event listeners
+            startBtn.addEventListener('click', startGame);
+            pauseBtn.addEventListener('click', togglePause);
+            restartBtn.addEventListener('click', startGame);
+            
+            // Controles de teclado
+            document.addEventListener('keydown', (e) => {
+                if (isGameOver) return;
+                
+                switch (e.key) {
+                    case 'ArrowLeft':
+                        moveLeft();
+                        break;
+                    case 'ArrowRight':
+                        moveRight();
+                        break;
+                    case 'ArrowDown':
+                        moveDown();
+                        break;
+                    case 'ArrowUp':
+                        rotate();
+                        break;
+                    case ' ':
+                        hardDrop();
+                        break;
+                    case 'p':
+                    case 'P':
+                        togglePause();
+                        break;
+                }
+            });
+            
+            // Controles táctiles
+            leftBtn.addEventListener('click', moveLeft);
+            rightBtn.addEventListener('click', moveRight);
+            downBtn.addEventListener('click', moveDown);
+            rotateBtn.addEventListener('click', rotate);
+            
+            // Prevenir el comportamiento por defecto en dispositivos táctiles
+            document.querySelectorAll('.control-btn').forEach(btn => {
+                btn.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    btn.click();
+                });
+            });
+            
+            // Inicializar la cuadrícula al cargar
+            initializeGrid();
+        });
+    </script>
+</body>
+</html>
