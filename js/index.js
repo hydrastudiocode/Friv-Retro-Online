@@ -92,6 +92,30 @@
             link: "https://html5.gamedistribution.com/rvvASMiM/4e263000c9f447d8a322a26fb4f40016/index.html?gd_sdk_referrer_url=https%3A%2F%2Fwww.minijuegos.com%2Fjuego%2Ftetra-blocks&mp_api_as3_url=https%3A%2F%2Fssl.minijuegosgratis.com%2Flechuck%2Fas3%2Flatest.swf&mp_api_as3_url_bck=https%3A%2F%2Fapi.minijuegos.com%2Flechuck%2Fclient-as%2F&mp_api_id=3958&mp_api_js_url=https%3A%2F%2Fssl.minijuegosgratis.com%2Flechuck%2Fjs%2Flatest.js&mp_api_js_url_bck=https%3A%2F%2Fapi.minijuegos.com%2Flechuck%2Fclient-js%2F&mp_assets=https%3A%2F%2Fs2.minijuegosgratis.com%2F&mp_embed=0&mp_game_id=238073&mp_game_uid=tetra-blocks&mp_game_url=https%3A%2F%2Fwww.minijuegos.com%2Fjuego%2Ftetra-blocks&mp_int=1&mp_locale=es_ES&mp_player_type=IFRAME&mp_site_https_url=https%3A%2F%2Fwww.minijuegos.com%2F&mp_site_name=minijuegos.com&mp_site_url=https%3A%2F%2Fwww.minijuegos.com%2F&mp_timezone=America%2FMexico_City&mp_view_type=&mini_signature=fda3c16bcb85e3e4c28711fc1a1e7e10&xdm_e=https%3A%2F%2Fwww.minijuegos.com&xdm_c=default4899&xdm_p=1&gd_zone_config=eyJwYXJlbnRVUkwiOiJodHRwczovL3d3dy5taW5panVlZ29zLmNvbS9qdWVnby90ZXRyYS1ibG9ja3MiLCJwYXJlbnREb21haW4iOiJtaW5panVlZ29zLmNvbSIsInRvcERvbWFpbiI6Im1pbmlqdWVnb3MuY29tIiwiaGFzSW1wcmVzc2lvbiI6ZmFsc2UsImxvYWRlckVuYWJsZWQiOnRydWUsImhvc3QiOiJodG1sNS5nYW1lZGlzdHJpYnV0aW9uLmNvbSIsInZlcnNpb24iOiIxLjUuMTgifQ%253D%253D",
             categoria: "arcade",
             desc: "Tetris Neon"
+        },
+        {
+            id: 12,
+            nombre: "Tetris NES",
+            imgSrc: "assets/terisnes.webp",
+            link: "https://oldgameshelf.com/es/games/nes/tetris-1063",
+            categoria: "arcade",
+            desc: "Tetris Neon"
+        },
+        {
+            id: 13,
+            nombre: "Tetris n-blox",
+            imgSrc: "assets/tetris1.webp",
+            link: "https://www.freetetris.org/",
+            categoria: "arcade",
+            desc: "Tetris Neon"
+        },
+        {
+            id: 14,
+            nombre: "Tetris Free-Online",
+            imgSrc: "assets/tetris1.webp",
+            link: "https://play.tetris.com/",
+            categoria: "arcade",
+            desc: "Tetris Neon"
         }
     ];
 
